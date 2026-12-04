@@ -6,7 +6,7 @@
 /*   By: labu-mus <labu-mus@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:42:46 by labu-mus          #+#    #+#             */
-/*   Updated: 2026/11/10 18:42:48 by labu-mus         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:09:58 by labu-mus         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	ft_atoi(const char *nptr)
 {
 	int	i;
 	int	sign;
-	int	result;
+	long	result;
 
 	i = 0;
 	result = 0;
@@ -64,16 +64,16 @@ int	add_number(t_stack *stack, char *str)
 	node = create_node(number);
 	if (!node)
 		return (0);
-	push(stack, node);
+	add_back(stack, node);
 	return (1);
 }
 
-t_stack	*parsing(int argc, char **argv)
+t_stack	*parsing(int argc, char **argv, int numbers_start)
 {
 	t_stack	*stack;
 	int		i;
 
-	i = 1;
+	i = numbers_start;
 	stack = create_stack();
 	if (!stack)
 		return (NULL);

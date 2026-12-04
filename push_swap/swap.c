@@ -26,6 +26,7 @@ void	sa(t_stack *stackA)
 	if (!stackA || !stackA->head || !stackA->head->next)
 		return ;
 	swap(stackA->head);
+	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack *stackB)
@@ -33,10 +34,12 @@ void	sb(t_stack *stackB)
 	if (!stackB || !stackB->head || !stackB->head->next)
 		return ;
 	swap(stackB->head);
+	write(1, "sb\n", 3);
 }
 
 void	ss(t_stack *stackA, t_stack *stackB)
 {
 	sa(stackA);
 	sb(stackB);
+	write(1, "ss\n", 3);
 }

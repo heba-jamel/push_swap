@@ -6,7 +6,7 @@
 /*   By: halomari <halomari@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 16:00:06 by halomari          #+#    #+#             */
-/*   Updated: 2026/11/12 18:02:45 by halomari         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:00:04 by labu-mus         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,17 @@ typedef struct s_config
 	int			numbers_start;
 }	t_config;
 
+void	sa(t_stack *stackA);
+void	sb(t_stack *stackB);
+void	ss(t_stack *stackA, t_stack *stackB);
+void	pa(t_stack *a, t_stack *b);
+void	pb(t_stack *a, t_stack *b);
+void	ra(t_stack *a);
+void	rb(t_stack *b);
+void	rr(t_stack *a, t_stack *b);
+void	rra(t_stack *a);
+void	rrb(t_stack *b);
+void	rrr(t_stack *a, t_stack *b);
 t_node	*create_node(int data);
 t_stack	*create_stack(void);
 void	push(t_stack *stack, t_node *node);
@@ -55,6 +66,10 @@ void	free_stack(t_stack *stack);
 char	**ft_split(char const *s, char c);
 int		parse_argument(char *arg, t_stack *stack);
 int		add_number(t_stack *stack, char *str);
-t_stack	*parsing(int argc, char **argv);
+t_stack	*parsing(int argc, char **argv, int numbers_start);
+int		parse_flags(int argc, char **argv, t_config *config);
+int		ft_strcmp(const char *s1, const char *s2);
+void	init_config(t_config *config);
+void	add_back(t_stack *stack, t_node *node);
 
 #endif

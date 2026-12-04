@@ -83,6 +83,6 @@ void	free_stack(t_stack *stack)
 		free(temp);
 	}
 	stack->size = 0;
-	stack->last = NULL;//dangling pointer 
+	stack->last = NULL;
 	free(stack);
 }

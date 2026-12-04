@@ -14,15 +14,22 @@
 
 int	main(int argc, char **argv)
 {
-	t_stack	*a;
+	t_stack		*a;
+	t_config	config;
 
 	if (argc == 1)
 		return (0);
-	a = parsing(argc, argv);
+	if (!parse_flags(argc, argv, &config))
+	{
+		write(2, "Error\n", 6);
+		return (1);
+	}
+	a = parsing(argc, argv, config.numbers_start);
 	if (!a)
 	{
 		write(2, "Error\n", 6);
 		return (1);
 	}
 	free_stack(a);
+	return (0);
 }

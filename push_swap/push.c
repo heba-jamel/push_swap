@@ -26,9 +26,11 @@ static void	move_node(t_stack *src, t_stack *dest)
 void	pa(t_stack *a, t_stack *b)
 {
 	move_node(b, a);
+	write(1, "pa\n", 3);
 }
 
 void	pb(t_stack *a, t_stack *b)
 {
 	move_node(a, b);
+	write(1, "pb\n", 3);
 }
