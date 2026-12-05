@@ -12,15 +12,17 @@
 
 #include "push_swap.h"
 
-static void	move_node(t_stack *src, t_stack *dest)
+static int	move_node(t_stack *src, t_stack *dest)
 {
 	t_node	*temp;
 
 	if (!src || !dest || !src->head)
-		return ;
+		return 0;
 	temp = pop(src);
-	if (temp)
-		push(dest, temp);
+	if (!temp)
+		return (0);
+	push(dest, temp);
+	return (1);
 }
 
 void	pa(t_stack *a, t_stack *b)

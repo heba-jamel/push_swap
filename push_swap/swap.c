@@ -12,28 +12,26 @@
 
 #include "push_swap.h"
 
-static void	swap(t_node *head)
+static void	swap(t_stack *stack)
 {
 	int	temp;
 
-	temp = head->data;
-	head->data = head->next->data;
-	head->next->data = temp;
+	if (!stack || !stack->head || !stack->head->next)
+		return ;
+	temp = stack->head->data;
+	stack->head->data = stack->head->next->data;
+	stack->head->next->data = temp;
 }
 
 void	sa(t_stack *stackA)
 {
-	if (!stackA || !stackA->head || !stackA->head->next)
-		return ;
-	swap(stackA->head);
+	swap(stackA);
 	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack *stackB)
 {
-	if (!stackB || !stackB->head || !stackB->head->next)
-		return ;
-	swap(stackB->head);
+	swap(stackB);
 	write(1, "sb\n", 3);
 }
 

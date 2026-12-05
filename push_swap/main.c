@@ -15,6 +15,7 @@
 int	main(int argc, char **argv)
 {
 	t_stack		*a;
+	t_stack		*b;
 	t_config	config;
 
 	if (argc == 1)
@@ -30,6 +31,10 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
+	b = create_stack();
+	if (!b)
+		return (free_stack(a), write(2, "Error\n", 6), 1);
+
 	free_stack(a);
 	return (0);
 }
