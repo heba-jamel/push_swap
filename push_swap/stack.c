@@ -6,7 +6,7 @@
 /*   By: labu-mus <labu-mus@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:42:22 by labu-mus          #+#    #+#             */
-/*   Updated: 2026/11/06 17:42:27 by labu-mus         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:29:50 by halomari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ t_node	*create_node(int data)
 	new_node->prev = NULL;
 	new_node->next = NULL;
 	new_node->data = data;
+	new_node->rank = -1;
 	return (new_node);
 }
 
