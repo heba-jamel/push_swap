@@ -72,6 +72,12 @@ int		parse_flags(int argc, char **argv, t_config *config);
 int		ft_strcmp(const char *s1, const char *s2);
 void	init_config(t_config *config);
 void	add_back(t_stack *stack, t_node *node);
-void    assign_ranks(t_stack *stack);
-
+void	assign_ranks(t_stack *stack);
+int		is_sorted(t_stack *stack);
+int		min_position(t_stack *stack);
+void	bring_to_top_a(t_stack *a, int pos);
+void	sort_small(t_stack *a, t_stack *b);
+void	sort_simple(t_stack *a, t_stack *b);
+float	calculate_disorder(t_stack *stack);
+void	sort_stack(t_stack *a, t_stack *b, t_config *config);
 #endif

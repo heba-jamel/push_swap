@@ -12,11 +12,11 @@
 
 #include "push_swap.h"
 
-void    assign_ranks(t_stack *stack)
+void	assign_ranks(t_stack *stack)
 {
 	t_node	*curr;
 	t_node	*temp;
-	int				count;
+	int		count;
 
 	if (!stack)
 		return ;

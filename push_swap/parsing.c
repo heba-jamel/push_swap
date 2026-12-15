@@ -14,9 +14,9 @@
 
 static int	ft_atoi(const char *nptr)
 {
-	int	i;
-	int	sign;
 	long	result;
+	int		i;
+	int		sign;
 
 	i = 0;
 	result = 0;

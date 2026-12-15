@@ -34,7 +34,8 @@ int	main(int argc, char **argv)
 	b = create_stack();
 	if (!b)
 		return (free_stack(a), write(2, "Error\n", 6), 1);
-
+	sort_stack(a, b, &config);
+	free_stack(b);
 	free_stack(a);
 	return (0);
 }

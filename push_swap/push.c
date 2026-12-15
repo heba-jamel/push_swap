@@ -17,7 +17,7 @@ static int	move_node(t_stack *src, t_stack *dest)
 	t_node	*temp;
 
 	if (!src || !dest || !src->head)
-		return 0;
+		return (0);
 	temp = pop(src);
 	if (!temp)
 		return (0);
@@ -27,12 +27,12 @@ static int	move_node(t_stack *src, t_stack *dest)
 
 void	pa(t_stack *a, t_stack *b)
 {
-	move_node(b, a);
-	write(1, "pa\n", 3);
+	if (move_node(b, a))
+		write(1, "pa\n", 3);
 }
 
 void	pb(t_stack *a, t_stack *b)
 {
-	move_node(a, b);
-	write(1, "pb\n", 3);
+	if (move_node(a, b))
+		write(1, "pb\n", 3);
 }
