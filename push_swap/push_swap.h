@@ -6,7 +6,7 @@
 /*   By: halomari <halomari@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 16:00:06 by halomari          #+#    #+#             */
-/*   Updated: 2026/12/02 16:00:04 by labu-mus         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:38:02 by halomari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ typedef struct s_node
 	struct s_node	*prev;
 	struct s_node	*next;
 	int				data;
+	int				rank;
 }	t_node;
 
 typedef struct s_stck
@@ -71,5 +72,6 @@ int		parse_flags(int argc, char **argv, t_config *config);
 int		ft_strcmp(const char *s1, const char *s2);
 void	init_config(t_config *config);
 void	add_back(t_stack *stack, t_node *node);
+void    assign_ranks(t_stack *stack);
 
 #endif
