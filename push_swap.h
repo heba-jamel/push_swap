@@ -80,4 +80,14 @@ void	sort_small(t_stack *a, t_stack *b);
 void	sort_simple(t_stack *a, t_stack *b);
 float	calculate_disorder(t_stack *stack);
 void	sort_stack(t_stack *a, t_stack *b, t_config *config);
+int	get_range_size(int stack_size);
+void	sort_ranges(t_stack *a, t_stack *b);
+void	process_range(t_stack *a, t_stack *b, int start, int end);
+int     get_max_rank(t_stack *b);
+int     get_rank_position(t_stack *b);
+void    bring_max_to_top(t_stack *b, int position);
+void    sort_back_to_a(t_stack *a, t_stack *b);
+void    medium_sort(t_stack *a, t_stack *b);
+void    sort_complex(t_stack *a, t_stack *b);
+
 #endif

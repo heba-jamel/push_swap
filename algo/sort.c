@@ -37,8 +37,11 @@ void	sort_stack(t_stack *a, t_stack *b, t_config *config)
 		strategy = choose_adaptive(a);
 	if (strategy == SIMPLE)
 		sort_simple(a, b);
-	//else if (strategy == MEDIUM)
-		//sort_medium(a, b);
-	//else
-		//sort_complex(a, b);
+	else if (strategy == MEDIUM)
+	{
+		assign_ranks(a);
+		medium_sort(a, b);
+	}
+        else
+                sort_complex(a, b);
 }
