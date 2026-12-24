@@ -39,6 +39,6 @@ void	sort_stack(t_stack *a, t_stack *b, t_config *config)
 		sort_simple(a, b);
 	//else if (strategy == MEDIUM)
 		//sort_medium(a, b);
-	//else
-		//sort_complex(a, b);
+	else
+		sort_complex(a, b);
 }

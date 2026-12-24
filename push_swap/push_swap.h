@@ -80,4 +80,6 @@ void	sort_small(t_stack *a, t_stack *b);
 void	sort_simple(t_stack *a, t_stack *b);
 float	calculate_disorder(t_stack *stack);
 void	sort_stack(t_stack *a, t_stack *b, t_config *config);
+void	sort_complex(t_stack *a, t_stack *b);
+
 #endif
