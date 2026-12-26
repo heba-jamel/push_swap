@@ -33,15 +33,13 @@ void	sort_stack(t_stack *a, t_stack *b, t_config *config)
 	if (a->size <= 5)
 		return (sort_small(a, b));
 	strategy = config->strategy;
+	assign_ranks(a);
 	if (strategy == ADAPTIVE)
 		strategy = choose_adaptive(a);
         if (strategy == SIMPLE)
                 sort_simple(a, b);
         else if (strategy == MEDIUM)
-        {
-                assign_ranks(a);
                 medium_sort(a, b);
-        }
         else
                 sort_complex(a, b);
 }

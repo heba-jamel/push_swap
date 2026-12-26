@@ -28,11 +28,19 @@ static int	move_node(t_stack *src, t_stack *dest)
 void	pa(t_stack *a, t_stack *b)
 {
 	if (move_node(b, a))
+	{
 		write(1, "pa\n", 3);
+		if(a->bench)
+			a->bench->pa++;
+	}
 }
 
 void	pb(t_stack *a, t_stack *b)
 {
 	if (move_node(a, b))
+	{
 		write(1, "pb\n", 3);
+		if(b->bench)
+			b->bench->pb++;
+	}
 }

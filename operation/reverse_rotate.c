@@ -31,12 +31,16 @@ void	rra(t_stack *a)
 {
 	reverse_rotate(a);
 	write (1, "rra\n", 4);
+	if (a->bench)
+		a->bench->rra++;
 }
 
 void	rrb(t_stack *b)
 {
 	reverse_rotate(b);
 	write (1, "rrb\n", 4);
+	if (b->bench)
+		b->bench->rrb++;
 }
 
 void	rrr(t_stack *a, t_stack *b)
@@ -44,4 +48,6 @@ void	rrr(t_stack *a, t_stack *b)
 	reverse_rotate(a);
 	reverse_rotate(b);
 	write (1, "rrr\n", 4);
+	if (b->bench)
+		b->bench->rrr++;
 }

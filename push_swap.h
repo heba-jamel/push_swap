@@ -25,6 +25,21 @@ typedef enum e_strategy
 	COMPLEX
 }	t_strategy;
 
+typedef struct s_bench
+{
+    int sa;
+    int sb;
+    int ss;
+    int pa;
+    int pb;
+    int ra;
+    int rb;
+    int rr;
+    int rra;
+    int rrb;
+    int rrr;
+}   t_bench;
+
 typedef struct s_node
 {
 	struct s_node	*prev;
@@ -38,6 +53,7 @@ typedef struct s_stck
 	t_node	*head;
 	t_node	*last;
 	int		size;
+	t_bench	*bench;
 
 }	t_stack;
 
@@ -46,6 +62,7 @@ typedef struct s_config
 	t_strategy	strategy;
 	int			bench;
 	int			numbers_start;
+	float			disorder;
 }	t_config;
 
 void	sa(t_stack *stackA);
@@ -86,8 +103,19 @@ void    process_range(t_stack *a, t_stack *b, int start, int end);
 int     get_max_rank(t_stack *b);
 int     get_rank_position(t_stack *b);
 void    bring_max_to_top(t_stack *b, int position);
-void    sort_back_to_a(t_stack *a, t_stack *b);
-void    medium_sort(t_stack *a, t_stack *b);
-void    sort_complex(t_stack *a, t_stack *b);
+void	sort_back_to_a(t_stack *a, t_stack *b);
+void	medium_sort(t_stack *a, t_stack *b);
+void	sort_complex(t_stack *a, t_stack *b);
+void	set_disorder(t_stack *a, t_config *config);
+int	get_total_operations(t_bench *bench);
+char	*get_strategy_name(t_strategy strategy);
+char	*get_strategy_complexity(t_strategy strategy, float disorder);
+void	print_char(char c);
+void	print_str(char *str);
+void	print_number(int number);
+void	print_benchmark(t_stack *a, t_config *config);
+void	print_float(float number);
+void	print_benchmark(t_stack *a, t_config *config);
+void	print_bench_counts(t_bench *bench);
 
 #endif

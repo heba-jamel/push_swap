@@ -27,12 +27,16 @@ void	sa(t_stack *stackA)
 {
 	swap(stackA);
 	write(1, "sa\n", 3);
+	if (stackA->bench)
+		stackA->bench->sa++;
 }
 
 void	sb(t_stack *stackB)
 {
 	swap(stackB);
 	write(1, "sb\n", 3);
+	if (stackB->bench)
+		 stackB->bench->sb++;
 }
 
 void	ss(t_stack *stackA, t_stack *stackB)
@@ -40,4 +44,6 @@ void	ss(t_stack *stackA, t_stack *stackB)
 	swap(stackA);
 	swap(stackB);
 	write(1, "ss\n", 3);
+	if (stackA->bench)
+		 stackA->bench->ss++;
 }

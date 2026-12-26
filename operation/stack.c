@@ -36,6 +36,7 @@ t_stack	*create_stack(void)
 	stack->head = NULL;
 	stack->last = NULL;
 	stack->size = 0;
+	stack->bench = NULL;
 	return (stack);
 }
 

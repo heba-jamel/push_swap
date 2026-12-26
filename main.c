@@ -17,7 +17,9 @@ int	main(int argc, char **argv)
 	t_stack		*a;
 	t_stack		*b;
 	t_config	config;
+	t_bench		bench;
 
+	bench = (t_bench){0};
 	if (argc == 1)
 		return (0);
 	if (!parse_flags(argc, argv, &config))
@@ -31,10 +33,15 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
+	set_disorder(a, &config);
 	b = create_stack();
 	if (!b)
 		return (free_stack(a), write(2, "Error\n", 6), 1);
+	a->bench = &bench;
+	b->bench = &bench;
 	sort_stack(a, b, &config);
+	if (config.bench)
+		print_benchmark(a, &config);
 	free_stack(b);
 	free_stack(a);
 	return (0);
