@@ -43,11 +43,11 @@ char    *get_strategy_complexity(t_strategy strategy, float disorder)
         else if (strategy == ADAPTIVE)
         {
                 if (disorder < 0.2)
-                        return ("O(n^2)");
+                        return ("O(n²)");
                 else if (disorder < 0.5)
                         return ("O(n√n)");
                 else
-                        return ("O(nlogn)");
+                        return ("O(n log n)");
         }
         return ("Unknown");
 }
@@ -66,7 +66,7 @@ void    print_benchmark(t_stack *a, t_config *config)
     print_str(get_strategy_complexity(config->strategy,
             config->disorder));
     print_char('\n');
-    print_str("[bench] total operations: ");
+    print_str("[bench] total_ops: ");
     print_number(get_total_operations(bench));
     print_char('\n');
     print_bench_counts(bench);

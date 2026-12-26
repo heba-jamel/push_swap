@@ -24,9 +24,9 @@ SRC = main.c \
       algo/sort.c \
       algo/simple/sort_simple.c \
       algo/complex/sort_complex.c \
-      bunch/bench_counter.c \
-      bunch/Benchmark.c \
-      bunch/print_utils.c
+      bench/bench_counter.c \
+      bench/Benchmark.c \
+      bench/print_utils.c
 
 OBJ = $(SRC:.c=.o)
 
