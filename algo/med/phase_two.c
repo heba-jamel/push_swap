@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   phase_two.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halomari <halomari@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/26 14:48:57 by halomari          #+#    #+#             */
+/*   Updated: 2026/12/26 14:49:34 by halomari         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <push_swap.h>
 
-int     get_max_rank(t_stack *b)
+int	get_max_rank(t_stack *b)
 {
 	t_node	*curr;
-	int	max_rank;
+	int		max_rank;
 
 	curr = b->head;
 	max_rank = 0;
@@ -14,14 +26,13 @@ int     get_max_rank(t_stack *b)
 		curr = curr->next;
 	}
 	return (max_rank);
-
 }
 
 int	get_rank_position(t_stack *b)
 {
 	t_node	*curr;
-	int	position;
-	int	max;
+	int		position;
+	int		max;
 
 	position = 0;
 	curr = b->head;
@@ -34,7 +45,7 @@ int	get_rank_position(t_stack *b)
 	return (position);
 }
 
-void    bring_max_to_top(t_stack *b, int position)
+void	bring_max_to_top(t_stack *b, int position)
 {
 	int	mid;
 
@@ -50,18 +61,18 @@ void    bring_max_to_top(t_stack *b, int position)
 		{
 			rrb(b);
 			position++;
-			if(position == b->size)
+			if (position == b->size)
 				position = 0;
 		}
 	}
 }
 
-void    sort_back_to_a(t_stack *a, t_stack *b)
+void	sort_back_to_a(t_stack *a, t_stack *b)
 {
 	while (b->head)
 	{
 		bring_max_to_top(b, get_rank_position(b));
-		pa(a,b);
+		pa(a, b);
 	}
 }
 

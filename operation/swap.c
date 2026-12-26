@@ -6,10 +6,9 @@
 /*   By: halomari <halomari@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 18:36:01 by halomari          #+#    #+#             */
-/*   Updated: 2026/11/04 20:23:24 by halomari         ###   ########.fr       */
+/*   Updated: 2026/12/26 14:39:07 by halomari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "push_swap.h"
 
 static void	swap(t_stack *stack)
@@ -36,7 +35,7 @@ void	sb(t_stack *stackB)
 	swap(stackB);
 	write(1, "sb\n", 3);
 	if (stackB->bench)
-		 stackB->bench->sb++;
+		stackB->bench->sb++;
 }
 
 void	ss(t_stack *stackA, t_stack *stackB)
@@ -45,5 +44,5 @@ void	ss(t_stack *stackA, t_stack *stackB)
 	swap(stackB);
 	write(1, "ss\n", 3);
 	if (stackA->bench)
-		 stackA->bench->ss++;
+		stackA->bench->ss++;
 }
