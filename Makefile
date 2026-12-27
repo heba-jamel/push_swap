@@ -30,7 +30,7 @@ SRC = main.c \
 
 OBJ = $(SRC:.c=.o)
 
-%.o: %.c
+%.o: %.c push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 all: $(NAME)

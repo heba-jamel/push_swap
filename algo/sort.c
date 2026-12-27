@@ -27,12 +27,12 @@ static t_strategy	choose_adaptive(t_stack *a)
 void	sort_stack(t_stack *a, t_stack *b, t_config *config)
 {
 	t_strategy	strategy;
-
+	
+	strategy = config->strategy;
 	if (is_sorted(a))
 		return ;
-	if (a->size <= 5)
+	if (strategy == ADAPTIVE && a->size <= 5)
 		return (sort_small(a, b));
-	strategy = config->strategy;
 	assign_ranks(a);
 	if (strategy == ADAPTIVE)
 		strategy = choose_adaptive(a);
