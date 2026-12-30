@@ -27,15 +27,15 @@ static t_strategy	choose_adaptive(t_stack *a)
 void	sort_stack(t_stack *a, t_stack *b, t_config *config)
 {
 	t_strategy	strategy;
-	
+
 	strategy = config->strategy;
 	if (is_sorted(a))
 		return ;
-	if (strategy == ADAPTIVE && a->size <= 5)
-		return (sort_small(a, b));
 	assign_ranks(a);
 	if (strategy == ADAPTIVE)
 		strategy = choose_adaptive(a);
+	if (strategy == SIMPLE && a->size <= 5)
+		return (sort_small(a, b));
 	if (strategy == SIMPLE)
 		sort_simple(a, b);
 	else if (strategy == MEDIUM)

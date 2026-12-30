@@ -11,20 +11,22 @@
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static void	swap(t_stack *stack)
+static int	swap(t_stack *stack)
 {
 	int	temp;
 
 	if (!stack || !stack->head || !stack->head->next)
-		return ;
+		return (0);
 	temp = stack->head->data;
 	stack->head->data = stack->head->next->data;
 	stack->head->next->data = temp;
+	return (1);
 }
 
 void	sa(t_stack *stackA)
 {
-	swap(stackA);
+	if (!swap(stackA))
+		return ;
 	write(1, "sa\n", 3);
 	if (stackA->bench)
 		stackA->bench->sa++;
@@ -32,7 +34,8 @@ void	sa(t_stack *stackA)
 
 void	sb(t_stack *stackB)
 {
-	swap(stackB);
+	if (!swap(stackB))
+		return ;
 	write(1, "sb\n", 3);
 	if (stackB->bench)
 		stackB->bench->sb++;
@@ -40,8 +43,13 @@ void	sb(t_stack *stackB)
 
 void	ss(t_stack *stackA, t_stack *stackB)
 {
-	swap(stackA);
-	swap(stackB);
+	int	swapped_a;
+	int	swapped_b;
+
+	swapped_a = swap(stackA);
+	swapped_b = swap(stackB);
+	if (!swapped_a && !swapped_b)
+		return ;
 	write(1, "ss\n", 3);
 	if (stackA->bench)
 		stackA->bench->ss++;

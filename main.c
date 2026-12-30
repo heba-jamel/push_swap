@@ -44,6 +44,8 @@ int	main(int argc, char **argv)
 	a = init_stack_a(argc, argv, &config);
 	if (!a)
 		return (print_error());
+	if (config.numbers_start >= argc)
+		return (free_stack(a), 0);
 	b = create_stack();
 	if (!b)
 		return (free_stack(a), print_error());

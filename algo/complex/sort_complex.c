@@ -48,7 +48,6 @@ void	sort_complex(t_stack *a, t_stack *b)
 	int	bit;
 	int	bits;
 
-	assign_ranks(a);
 	bits = max_bits(a->size);
 	bit = 0;
 	while (bit < bits && !is_sorted(a))
